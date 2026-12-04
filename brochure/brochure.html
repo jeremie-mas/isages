@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>ISAGES — Brochure des formations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=block" rel="stylesheet" />
+<style>
+  /* Brochure ISAGES — même univers graphique que le nouveau site */
+  @page { size: A4; margin: 0; }
+  :root {
+    --g: #178a4a; --g-dark: #136b3c; --g-deep: #0b3d23; --g-light: #e8f6ee; --g-mint: #8ee6b1;
+    --ink: #0f1a14; --text: #45514b; --muted: #6b7570; --line: #e3e8e5; --soft: #f3f9f5;
+    --serif: 'Plus Jakarta Sans', system-ui, sans-serif; --sans: 'DM Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d9dfdb; }
+  body { font-family: var(--sans); color: var(--text); font-size: 10pt; line-height: 1.48; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #fff; margin: 0 auto 10mm; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+  @media print { html, body { background: #fff; } .page { margin: 0; } }
+  h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); letter-spacing: -.01em; }
+
+  /* ---------- éléments communs ---------- */
+  .pad { padding: 0 16mm; }
+  .eyebrow { font-family: var(--serif); font-weight: 700; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; color: var(--g); }
+  .h2 { font-size: 19pt; line-height: 1.1; font-weight: 800; margin: 1.5mm 0 0; }
+  .h2::after { content: ''; display: block; width: 14mm; height: 1.1mm; border-radius: 1mm; background: var(--g); margin-top: 2.4mm; }
+  .h3 { font-size: 12.5pt; font-weight: 700; color: var(--g-dark); margin-bottom: 2mm; }
+  .checks { list-style: none; display: grid; gap: 1.4mm; }
+  .checks li { position: relative; padding-left: 7.5mm; }
+  .checks li::before { content: ''; position: absolute; left: 0; top: .55mm; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: var(--g-light) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23178a4a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 2.8mm no-repeat; }
+  .card { background: #fff; border: .3mm solid var(--line); border-radius: 4mm; padding: 4.2mm 5mm; box-shadow: 0 1.5mm 5mm rgba(15, 26, 20, .05); }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; display: flex; justify-content: space-between; align-items: center; font-size: 7.8pt; color: var(--muted); border-top: .3mm solid var(--line); padding-top: 3mm; }
+  .foot b { color: var(--g); font-family: var(--serif); }
+  .foot .num { display: grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; background: var(--g); color: #fff; font-weight: 700; font-family: var(--serif); }
+
+  /* ---------- page 1 : couverture ---------- */
+  .cover { background: linear-gradient(160deg, #0b3d23 0%, #136b3c 46%, #178a4a 100%); color: #d6e6dc; }
+  .cover__photo { position: absolute; right: 0; top: 0; bottom: 64mm; width: 62%; background: url(assets/hero-etudiante.webp) 50% 12% / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
+  .cover__glow { position: absolute; width: 140mm; height: 140mm; left: -50mm; top: 70mm; border-radius: 50%; background: radial-gradient(circle, rgba(142, 230, 177, .22), transparent 68%); }
+  .cover__top { position: relative; display: flex; align-items: center; gap: 4mm; padding: 13mm 16mm 0; }
+  .cover__logo { width: 25mm; height: auto; background: #fff; border-radius: 4mm; padding: 1.8mm; }
+  .cover__brand { display: grid; grid-template-columns: max-content; justify-items: center; }
+  .cover__brand strong { display: block; font-family: 'Archivo', var(--serif); font-weight: 900; font-size: 44pt; line-height: .86; letter-spacing: .1em; margin-right: -.1em; color: #fff; }
+  .cover__def { display: block; margin-top: 1.6mm; text-align: center; text-transform: uppercase; font-family: 'Archivo', var(--serif); font-weight: 900; font-size: 6.5pt; line-height: 1.3; letter-spacing: 0; color: #fff; }
+  .cover__def span { display: block; white-space: nowrap; }
+  .cover__agr { display: block; margin-top: 2.2mm; width: 100%; text-align: center; font-family: var(--sans); font-size: 8pt; font-weight: 600; color: var(--g-mint); white-space: nowrap; }
+  .cover__main { position: absolute; left: 16mm; top: 88mm; width: 130mm; }
+  .cover__badge { white-space: nowrap; }
+  .cover__badge { display: inline-flex; align-items: center; gap: 2.4mm; padding: 2mm 4mm; border-radius: 10mm; background: rgba(255, 255, 255, .12); border: .3mm solid rgba(255, 255, 255, .22); font-family: var(--serif); font-weight: 700; font-size: 8.4pt; letter-spacing: .03em; color: #fff; text-transform: uppercase; line-height: 1.3; }
+  .cover__badge i { flex: none; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--g-mint); box-shadow: 0 0 0 1.2mm rgba(142, 230, 177, .25); }
+  .cover__title { margin-top: 8mm; font-family: var(--serif); font-weight: 800; font-size: 46pt; line-height: .98; letter-spacing: -.02em; color: #fff; }
+  .cover__title em { font-style: normal; color: var(--g-mint); }
+  .cover__partner { position: absolute; left: 16mm; top: 168mm; display: flex; align-items: center; gap: 3mm; }
+  .cover__partner img { height: 11mm; background: #fff; border-radius: 2mm; padding: 1mm 2mm; }
+  .cover__partner span { font-family: var(--serif); font-weight: 700; font-size: 9pt; color: #fff; }
+  .cover__info { position: absolute; left: 0; right: 0; bottom: 0; height: 64mm; background: #fff; border-radius: 9mm 9mm 0 0; padding: 9mm 16mm 0; color: var(--text); }
+  .cover__info-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 3mm 8mm; font-size: 9.4pt; }
+  .cover__info-grid div { display: flex; gap: 2.6mm; align-items: flex-start; line-height: 1.4; }
+  .cover__info-grid svg { flex: none; width: 4.2mm; height: 4.2mm; margin-top: .4mm; fill: var(--g); }
+  .cover__info-grid b { color: var(--ink); font-weight: 700; }
+  .cover__slogan { margin-top: 6mm; padding-top: 5mm; border-top: .3mm solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .cover__slogan p { font-family: var(--serif); font-weight: 800; font-size: 13pt; color: var(--g); letter-spacing: .01em; text-transform: uppercase; }
+  .cover__marks { display: flex; gap: 2.4mm; }
+  .cover__marks img { height: 10mm; width: auto; border-radius: 1.6mm; border: .3mm solid var(--line); background: #fff; padding: .6mm; }
+
+  /* ---------- page 2 : compétences, débouchés, dossiers ---------- */
+  .p2-head { background: var(--soft); padding: 11mm 16mm 6mm; }
+  .p2-comp { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 4.5mm; }
+  .p2-comp .card { padding-top: 4.5mm; }
+  .icon-tile { display: grid; place-items: center; width: 9mm; height: 9mm; border-radius: 2.6mm; background: var(--g-light); color: var(--g); margin-bottom: 2.4mm; }
+  .icon-tile svg { width: 5.4mm; height: 5.4mm; }
+  .p2-deb { padding: 5.5mm 16mm 0; }
+  .deb { display: grid; grid-template-columns: 1fr; gap: 3mm; margin-top: 4mm; }
+  .deb .card { padding: 3.8mm 5mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.5mm; }
+  .chips span { padding: 1mm 2.8mm; border-radius: 10mm; background: var(--g-light); color: var(--g-dark); font-weight: 600; font-size: 8.4pt; line-height: 1.3; }
+  .dossiers { margin: 5mm 16mm 0; border-radius: 5mm; background: linear-gradient(135deg, #136b3c, #178a4a); color: #e6f2ea; padding: 5mm 7mm; display: grid; grid-template-columns: 40mm 1fr; gap: 6mm; align-items: center; }
+  .dossiers h2 { color: #fff; font-size: 20pt; font-weight: 800; }
+  .dossiers h2 small { display: block; font-family: var(--sans); font-weight: 500; font-size: 9pt; color: var(--g-mint); margin-top: 1.5mm; letter-spacing: 0; }
+  .dossiers ol { list-style: none; counter-reset: d; display: grid; gap: 1.6mm; }
+  .dossiers li { counter-increment: d; display: flex; gap: 3mm; align-items: center; font-size: 9.8pt; color: #fff; }
+  .dossiers li::before { content: counter(d); flex: none; display: grid; place-items: center; width: 6mm; height: 6mm; border-radius: 50%; background: #fff; color: var(--g); font-family: var(--serif); font-weight: 800; font-size: 8.4pt; }
+
+  /* ---------- page 3 : présentation ---------- */
+  .p3-banner { position: relative; height: 54mm; background: url(assets/batiment.jpg) center 40% / cover no-repeat; }
+  .p3-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 61, 35, .92) 0%, rgba(11, 61, 35, .35) 55%, rgba(11, 61, 35, .05) 100%); }
+  .p3-banner .pad { position: absolute; z-index: 1; left: 0; right: 0; bottom: 7mm; }
+  .p3-banner .eyebrow { color: var(--g-mint); }
+  .p3-banner h2 { color: #fff; font-size: 26pt; font-weight: 800; margin-top: 1mm; }
+  .p3-body { padding: 6mm 16mm 0; }
+  .lead { font-size: 10.2pt; line-height: 1.55; color: var(--text); }
+  .lead + .lead { margin-top: 3mm; }
+  .lead b { color: var(--ink); }
+  .mission { margin-top: 4.5mm; display: grid; grid-template-columns: 11mm 1fr; gap: 4mm; align-items: start; background: var(--soft); border-radius: 4mm; padding: 4.2mm 5mm; }
+  .mission .icon-tile { margin: 0; background: var(--g); color: #fff; }
+  .mission h3 { font-size: 11.5pt; font-weight: 800; color: var(--ink); margin-bottom: 1mm; }
+  .domains { margin-top: 5mm; }
+  .domains .h2 { font-size: 17pt; }
+  .dom-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 5mm; margin-top: 4mm; }
+  .dom-grid .card { padding: 4.2mm 5mm; }
+  .tag { display: inline-block; padding: .8mm 2.6mm; border-radius: 10mm; background: var(--g); color: #fff; font-family: var(--serif); font-weight: 700; font-size: 7.6pt; letter-spacing: .03em; margin-bottom: 2.4mm; }
+  .tag--alt { background: var(--g-deep); }
+
+  /* ---------- page 4 : suite, conditions, programmes ---------- */
+  .p4-top { padding: 11mm 16mm 0; }
+  .p4-top .checks { display: block; columns: 2; column-gap: 8mm; }
+  .p4-top .checks li { break-inside: avoid; margin-bottom: 1.4mm; }
+  .p4-top .card { padding: 4.2mm 5mm 3mm; }
+  .cond { padding: 5.5mm 16mm 0; }
+  .table { margin-top: 3.5mm; border: .3mm solid var(--line); border-radius: 4mm; overflow: hidden; }
+  .table + .table { margin-top: 3mm; }
+  .table__head { display: flex; justify-content: space-between; align-items: center; background: var(--g-dark); color: #fff; padding: 2mm 4.5mm; font-family: var(--serif); font-weight: 800; font-size: 9.4pt; letter-spacing: .06em; text-transform: uppercase; }
+  .table__head span { font-family: var(--sans); font-weight: 600; font-size: 7.6pt; letter-spacing: .04em; color: var(--g-mint); }
+  .row { display: grid; grid-template-columns: 1fr 39mm; gap: 4mm; align-items: center; padding: 1.45mm 4.5mm; font-size: 8.5pt; line-height: 1.35; color: var(--ink); }
+  .row:nth-child(even) { background: var(--soft); }
+  .row small { display: block; color: var(--muted); font-size: 8pt; }
+  .row b { justify-self: start; padding: .7mm 2.6mm; border-radius: 10mm; background: var(--g-light); color: var(--g-dark); font-weight: 700; font-size: 8pt; white-space: nowrap; }
+  .rows-merged { display: grid; grid-template-columns: 1fr 39mm; gap: 4mm; align-items: center; }
+  .rows-merged > div:first-child .row { grid-template-columns: 1fr; }
+  .rows-merged .merged { padding: 3mm 4.5mm 3mm 0; }
+  .rows-merged .merged b { display: inline-block; padding: .9mm 3mm; border-radius: 10mm; background: var(--g-light); color: var(--g-dark); font-weight: 800; font-size: 10pt; }
+  .rows-merged .merged p { margin-top: 1.4mm; font-size: 8.4pt; line-height: 1.4; color: var(--text); }
+  .prog { margin: 5mm 16mm 0; display: grid; grid-template-columns: 11mm 1fr; gap: 4mm; align-items: center; background: linear-gradient(135deg, #136b3c, #178a4a); border-radius: 5mm; padding: 4.5mm 6mm; color: #e6f2ea; }
+  .prog .icon-tile { margin: 0; background: rgba(255, 255, 255, .16); color: #fff; }
+  .prog h3 { color: #fff; font-size: 13pt; font-weight: 800; margin-bottom: 1mm; }
+  .prog p { font-size: 10pt; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<!-- Icônes réutilisées -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.32.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M20 6h-3V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM9 4h6v2H9V4z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h3c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.4-3.6C8.9 5.5 8.4 6.7 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4z"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="s-med" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="s-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></symbol>
+  <symbol id="s-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="s-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+</svg>
+
+<!-- =================== PAGE 1 — Couverture =================== -->
+<section class="page cover">
+  <div class="cover__photo"></div>
+  <div class="cover__glow"></div>
+
+  <div class="cover__top">
+    <img class="cover__logo" src="assets/logo-isages.webp" alt="Logo ISAGES" />
+    <!-- même composition que le logo du footer du site : « ISAGES » + nom sur 2 lignes calées sur sa largeur -->
+    <div class="cover__brand">
+      <strong>ISAGES</strong>
+      <span class="cover__def"><span>Institut Supérieur d’Administration des Sciences</span><span>Economiques et de Gestion</span></span>
+      <span class="cover__agr">Agrément : N° 2017/088/MESR/SG/DES</span>
+    </div>
+  </div>
+
+  <div class="cover__main">
+    <p class="cover__badge"><i></i>Institut coté de bonne qualité par l’État togolais</p>
+    <h1 class="cover__title">Licence -<br /><em>Master</em></h1>
+  </div>
+
+  <div class="cover__partner">
+    <img src="assets/btci.png" alt="BTCI" />
+    <span>Banque partenaire</span>
+  </div>
+
+  <div class="cover__info">
+    <div class="cover__info-grid">
+      <div><svg><use href="#i-pin"/></svg><span><b>Siège Académique :</b> Avenue Pya (TOTSI) non loin de la station d’essence SANOL de TOTSI</span></div>
+      <div><svg><use href="#i-phone"/></svg><span><b>Tel :</b> (228) 22 51 56 57 / 91 78 50 14 / 97 37 23 28</span></div>
+      <div><svg><use href="#i-box"/></svg><span><b>BP :</b> 18BP363LOME18</span></div>
+      <div><svg><use href="#i-mail"/></svg><span><b>E-mail :</b> contact@isagestogo.com</span></div>
+      <div></div>
+      <div><svg><use href="#i-globe"/></svg><span><b>Site web :</b> www.isagestogo.com</span></div>
+    </div>
+    <div class="cover__slogan">
+      <p>Former des élites, c’est notre métier</p>
+      <div class="cover__marks">
+        <img src="assets/flag.png" alt="Drapeau du Togo" />
+        <img src="assets/seal1.png" alt="" />
+        <img src="assets/seal2.png" alt="CAMES" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== PAGE 2 — Compétences, débouchés, dossiers =================== -->
+<section class="page">
+  <div class="p2-head">
+    <h2 class="h2">Nos compétences</h2>
+    <div class="p2-comp">
+      <div class="card">
+        <span class="icon-tile"><svg><use href="#s-med"/></svg></span>
+        <h3 class="h3">Compétences Médicales</h3>
+        <ul class="checks">
+          <li>Maîtriser les connaissances scientifiques, médicales et pharmaceutiques</li>
+          <li>Communiquer et informer les professionnels de santé</li>
+          <li>Maîtriser la législation pharmaceutique</li>
+          <li>Planifier et organiser son activité professionnelle</li>
+          <li>Faire preuve de qualités relationnelles et commerciales</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon-tile"><svg><use href="#s-chart"/></svg></span>
+        <h3 class="h3">Compétences Administratives et de Gestion</h3>
+        <ul class="checks">
+          <li>Maîtriser les concepts et outils permettant de traiter ; de contrôler et d’élaborer les informations comptables et financières</li>
+          <li>Participer efficacement à une étude de marché</li>
+          <li>Participer à l’audit des entreprises opérant dans divers secteurs économiques.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="p2-deb">
+    <h2 class="h2">Nos débouchés</h2>
+    <div class="deb">
+      <div class="card">
+        <h3 class="h3">Marketing de la Santé</h3>
+        <div class="chips">
+          <span>Délégué Médical</span><span>Délégué Pharmaceutique</span><span>Agent de Pharmacie</span><span>Gestionnaire de médicaments</span><span>Directeur commercial</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="h3">Administration et Gestion</h3>
+        <div class="chips">
+          <span>Administrateur et Gestionnaire des structures sanitaires et hospitalières</span><span>Assistant de Direction médicale</span><span>Assistant de Direction des entreprises</span><span>Administrateur des communes et préfectures</span><span>Coordinateur des projets</span><span>Auditeur interne et externe</span><span>Responsable des ressources humaines</span><span>Directeur financier</span><span>Responsable clientèle</span><span>Responsable de Développement</span><span>Directeur des risques</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dossiers">
+    <h2>Dossiers</h2>
+    <ol>
+      <li>Copie légalisée de l’Attestation du BAC ou du dernier diplôme</li>
+      <li>Extrait d’acte de naissance</li>
+      <li>Copie de nationalité</li>
+      <li>Deux photos d’identité</li>
+      <li>Fiche d’inscription signée</li>
+    </ol>
+  </div>
+
+  <div class="foot"><span><b>ISAGES</b> · Former des élites, c’est notre métier</span><span class="num">2</span></div>
+</section>
+
+<!-- =================== PAGE 3 — Présentation =================== -->
+<section class="page">
+  <div class="p3-banner">
+    <div class="pad"><h2>Présentation</h2></div>
+  </div>
+
+  <div class="p3-body">
+    <p class="lead"><b>ISAGES</b> est un institut supérieur de formation professionnelle de haute qualité ; <b>agréé et coté institut de bonne qualité par l’Etat Togolais ;</b> et en partenariat avec l’école supérieure <b>SUP ‘MANAGEMENT BURKINA</b>, membre du Réseau Universitaire Libre (Maroc)</p>
+    <p class="lead">Créé en 2014 sous l’appellation ISFODEME avec des filières innovantes et porteuses, l’Institut est devenu plus grand sous le nom d’ISAGES qui a pour vocation de professionnaliser la formation en marketing de la santé, et rendre compétitive la formation en sciences économiques et de gestion sur le marché de l’emploi</p>
+    <p class="lead"><b>ISAGES</b> vise à mettre à la disposition des entreprises privées et publiques des cadres compétents, dynamiques et responsables en gestion des Collectivités locales - Gestion des projets - Gestion des ressources humaines - Gestion et Administration des Structures Sanitaires et Hospitalières</p>
+
+    <div class="mission">
+      <span class="icon-tile"><svg><use href="#s-target"/></svg></span>
+      <div>
+        <h3>Notre mission</h3>
+        <p>La mission d’ISAGES se résume à la formation des élites et cadres compétents pour les entreprises pharmaceutiques, laboratoires, communes et mairies, entreprises économiques et de gestion à l’échelle nationale et internationale selon les principes du système LMD (Licence - Master - Doctorat)</p>
+      </div>
+    </div>
+
+    <div class="domains">
+      <h2 class="h2">Nos domaines et spécialités</h2>
+      <div class="dom-grid">
+        <div class="card">
+          <h3 class="h3">Modulaire &amp; Licence en Marketing de la Santé</h3>
+          <ul class="checks">
+            <li>Délégation médicale / Visite médicale</li>
+            <li>Agents de Pharmacie / Auxiliaires en Pharmacie</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="h3">Licence en Sciences Administratives et de Gestion</h3>
+          <ul class="checks">
+            <li>Gestion et Administration des Structures Sanitaires et Hospitalières</li>
+            <li>Assistant de Direction, Spécialités : Médicale - Juridique - Entreprise et Administration</li>
+            <li>Gestion des collectivités Locales</li>
+            <li>Comptabilité Contrôle Audit</li>
+            <li>Gestion des ressources humaines</li>
+            <li>Marketing et Stratégie de vente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span><b>ISAGES</b> · Former des élites, c’est notre métier</span><span class="num">3</span></div>
+</section>
+
+<!-- =================== PAGE 4 — Suite des spécialités, conditions d'admission, programmes =================== -->
+<section class="page">
+  <div class="p4-top">
+    <div class="card">
+      <h3 class="h3">Master</h3>
+      <ul class="checks">
+        <li>Management des ressources humaines</li>
+        <li>Gestion des Projets</li>
+        <li>Management environnemental</li>
+        <li>Management de la communication des entreprises et des institutions</li>
+        <li>Ingénierie financière contrôle de gestion et audit</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cond">
+    <h2 class="h2">Conditions d’admission</h2>
+
+    <div class="table">
+      <div class="table__head">Parcours Licence</div>
+      <div class="row">Visite médicale ou délégation médicale <b>BAC A4/C/D/G</b></div>
+      <div class="row">Auxiliaire en pharmacie / Agents de pharmacie <b>BAC A4/C/D/G</b></div>
+      <div class="row">Comptabilité contrôle audit - Banque et microfinance <b>BAC C/D/G2/G3</b></div>
+      <div class="row">Gestion et administration des structures sanitaires et hospitalières <b>BAC A4/C/D/G2/G3</b></div>
+      <div class="row">Gestion des collectivités locales et gestion des projets <b>BAC A4/C/D/G</b></div>
+      <div class="row">Marketing et stratégie de vente <b>BAC A4/C/D/G2/G3</b></div>
+      <div class="row">Gestion des ressources humaines <b>BAC A4/C/D/G2/G3</b></div>
+      <div class="row"><span>Assistant de direction :<small>Spécialités : Médicale - Juridique - Entreprise et Administration</small></span> <b>BAC A4/C/D/G</b></div>
+    </div>
+
+    <div class="table">
+      <div class="table__head">Parcours Master</div>
+      <div class="rows-merged">
+        <div>
+          <div class="row">Gestion des projets</div>
+          <div class="row">Comptabilité contrôle audit</div>
+          <div class="row">Management environnemental</div>
+          <div class="row">Management de la communication des entreprises et des institutions</div>
+        </div>
+        <div class="merged"><b>BAC+3</b><p>(Gestion, Environnement, Géographie...)</p></div>
+      </div>
+    </div>
+
+    <div class="table">
+      <div class="table__head">Formation modulaire</div>
+      <div class="row">Délégation médicale / Visite médicale <b>BAC + 2 / BAC + 3</b></div>
+      <div class="row">Agents de pharmacie <b>BAC A4/C/D/G</b></div>
+    </div>
+  </div>
+
+  <div class="prog">
+    <span class="icon-tile"><svg><use href="#s-book"/></svg></span>
+    <div>
+      <h3>Nos programmes</h3>
+      <p>Le programme de l’Enseignement Supérieur diplômant et qualifiant à l’ISAGES est conçu conformément aux normes du Système Licence-Master-Doctorat (LMD).</p>
+    </div>
+  </div>
+
+  <div class="foot"><span><b>ISAGES</b> · www.isagestogo.com · contact@isagestogo.com</span><span class="num">4</span></div>
+</section>
+
+</body>
+</html>

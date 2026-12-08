@@ -117,7 +117,7 @@ export const temoignages = [
   },
 ];
 
-// Page « Des prix d'excellence gagnés » (liée depuis « Pourquoi choisir ISAGES ? »)
+// Page « Vie étudiante » (adresse héritée : /des-prix-dexcellence-gagnes/) ; le prix d'excellence en est la première partie
 export const vieEtudiante = [
   {
     title: "Des prix d'excellence gagnés",

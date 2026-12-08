@@ -31,8 +31,8 @@ export default function Inscription() {
               </div>
             </Reveal>
             <Reveal className="card" style={{ marginTop: 26 }}>
-              <h3>Rentrée académique {site.rentreeYear}</h3>
-              <p>Pour la rentrée académique prévue le <strong>{site.rentree}</strong>, les inscriptions, qui ont déjà commencé, se poursuivent au secrétariat de l'institut, au siège académique :</p>
+              <h3>Rentrée académique en cours</h3>
+              <p>La rentrée a déjà commencé. Les inscriptions se poursuivent au secrétariat de l'institut, au siège académique :</p>
               <ul className="footer__contact" style={{ listStyle: 'none', display: 'grid', gap: 10, marginTop: 16 }}>
                 <li><span>{site.address}, {site.city} · {site.bp}</span></li>
                 <li><span>{site.phones.join(' / ')}</span></li>

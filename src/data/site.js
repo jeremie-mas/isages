@@ -14,8 +14,8 @@ export const site = {
   bp: '18 BP 363',
   phones: ['+228 22 51 56 57', '+228 91 78 50 14', '+228 97 37 23 28'],
   email: 'contact@isagestogo.com',
-  rentree: '13 octobre 2025',
-  rentreeYear: '2025-2026',
+  // La rentrée a déjà commencé : les inscriptions se poursuivent
+  rentree: 'En cours',
 };
 
 // Même arborescence et mêmes adresses que le site WordPress actuel

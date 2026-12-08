@@ -196,7 +196,7 @@ export function CheckList({ items, className = '' }) {
 const etapes = [
   ['Pré-inscription', 'En ligne, en quelques minutes'],
   ['Dossier', "À déposer au secrétariat de l'institut"],
-  ['Rentrée', null],
+  ['Rentrée', 'Déjà commencée : rejoignez-nous'],
 ];
 export function CtaBand() {
   return (
@@ -205,13 +205,13 @@ export function CtaBand() {
       <div className="wrap pf__in">
         <Reveal className="pf__main">
           <p className="pf__eyebrow"><span className="pf__dot" />Pré-inscriptions ouvertes</p>
-          <h2 className="pf__title">La rentrée est prévue le <span>{site.rentree}</span></h2>
+          <h2 className="pf__title">La rentrée a commencé, <span>les inscriptions continuent</span></h2>
           <p className="pf__text">Avec une rigueur pédagogique et des enseignants issus des universités publiques du Togo, ISAGES prépare votre avenir professionnel.</p>
           <ol className="pf__steps">
             {etapes.map(([t, d], i) => (
               <li key={t} style={{ '--i': i }}>
                 <span className="pf__num">{i + 1}</span>
-                <span><strong>{t}</strong><small>{d || site.rentree}</small></span>
+                <span><strong>{t}</strong><small>{d}</small></span>
               </li>
             ))}
           </ol>

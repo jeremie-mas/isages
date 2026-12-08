@@ -23,14 +23,13 @@ Le fichier `.htaccess` (serveur Apache) renvoie toutes les adresses vers `index.
 
 | Fichier | Contenu |
 |---|---|
-| `src/data/site.js` | Coordonnées, date de rentrée, menu |
+| `src/data/site.js` | Coordonnées, état de la rentrée, menu |
 | `src/data/formations.js` | Filières, Licences, Masters, nouvelle filière, imagerie médicale |
 | `src/data/institut.js` | Institut, assurance qualité, profession, professeurs, méthodes, témoignages, galerie |
 
 ## Style
 
-- `src/styles.css` : base commune (couleurs, menu, pages, formulaires).
-- `src/refonte.css` : la refonte retenue (accueil, en-têtes de page, animations discrètes). Chargé après `styles.css`.
+- `src/site.css` : la seule feuille de style du site (couleurs, menu, pages, formulaires, animations). Les retouches récentes sont en fin de fichier.
 
 ## Pages
 

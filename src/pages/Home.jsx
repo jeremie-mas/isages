@@ -38,6 +38,7 @@ const slides = [
     image: '/images/hero-etudiante.webp',
     pos: 'center 18%',
     side: true, // photo verticale : affichée sur la partie droite du hero
+    light: true, // diapositive claire : fond blanc, texte foncé
     eyebrow: 'ISAGES · Lomé, depuis 2014',
     title: `${site.slogan}.`,
     text: "Agréé par l'État togolais et coté institut de bonne qualité, ISAGES (ex-ISFODEME) forme depuis 2014 aux métiers de la santé, de la gestion et de l'administration.",
@@ -69,9 +70,16 @@ function Hero() {
     return () => clearTimeout(t);
   }, [cur, pause]);
 
+  // Diapositive claire : la navbar transparente passe en texte foncé (classe posée sur <body>)
+  const light = !!slides[cur].light;
+  useEffect(() => {
+    document.body.classList.toggle('hero-light', light);
+    return () => document.body.classList.remove('hero-light');
+  }, [light]);
+
   return (
     <section
-      className={`f-hero${pause ? ' is-paused' : ''}`}
+      className={`f-hero${light ? ' f-hero--light' : ''}${pause ? ' is-paused' : ''}`}
       aria-roledescription="carrousel"
       onMouseEnter={() => setPause(true)}
       onMouseLeave={() => setPause(false)}

@@ -7,7 +7,7 @@ export default function VieEtudiante() {
   let offset = 0;
   return (
     <>
-      <PageHero title="Des prix d'excellence gagnés" />
+      <PageHero title="Vie étudiante" />
       <section className="section" style={{ paddingTop: 40 }}>
         <div className="wrap">
           {vieEtudiante.map((s) => {

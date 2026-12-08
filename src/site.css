@@ -1285,3 +1285,7 @@ body.hero-light .header--over:not(.is-scrolled):not(.is-open) .brand--seal img:f
 body.hero-light .header--over:not(.is-scrolled):not(.is-open) .brand--seal .brand__white { opacity: 0; }
 .header .menu__link, .header__search, .burger span { transition: color .4s ease, background-color .4s ease, border-color .4s ease; }
 body.hero-light .header--over:not(.is-scrolled):not(.is-open) { background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* Hero d'accueil un peu plus haut (agrandi vers le bas) */
+.header--over + main .f-hero__in { min-height: calc(min(100vh, 836px) + 80px); }
+@media (max-width: 640px) { .header--over + main .f-hero__in { min-height: calc(620px + var(--hdr)); } }

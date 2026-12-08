@@ -34,7 +34,7 @@ export default function Formation() {
       <PageHero title="Formation" />
 
       <FactsBar items={[
-        ['LMD', 'Licence – Master – Doctorat'],
+        ['LM', 'Licence – Master'],
         [String(diplomes.length), 'Grands domaines de formation'],
         ['CAMES', 'Licences et Masters reconnus'],
         ['100 %', 'Des étudiants en stage'],
@@ -43,7 +43,7 @@ export default function Formation() {
       {/* Choisir son niveau */}
       <section className="section">
         <div className="wrap">
-          <SectionTitle title="Choisissez votre niveau" intro="Les programmes d'ISAGES suivent les normes du système LMD. Chaque parcours associe cours théoriques, travaux pratiques et stages en structure." />
+          <SectionTitle title="Choisissez votre niveau" intro="Les programmes d'ISAGES suivent les normes du système Licence-Master (LM). Chaque parcours associe cours théoriques, travaux pratiques et stages en structure." />
           <div className="fx-levels">
             {niveaux.map((n, i) => (
               <Reveal key={n.to} style={{ transitionDelay: `${i * 100}ms` }}>

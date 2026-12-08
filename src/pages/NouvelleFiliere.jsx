@@ -56,7 +56,7 @@ export default function NouvelleFiliere() {
       {/* Parcours : frise des semestres */}
       <section className="section" id="parcours">
         <div className="wrap">
-          <SectionTitle title="Un parcours LMD en 6 semestres" intro="Une pédagogie axée sur la compétence, assurée par des enseignants de grade universitaire et des professionnels en activité." />
+          <SectionTitle title="Un parcours de Licence en 6 semestres" intro="Une pédagogie axée sur la compétence, assurée par des enseignants de grade universitaire et des professionnels en activité." />
           <ol className="fx-timeline">
             {p.semestres.map(([t, d], i) => (
               <Reveal as="li" key={t} style={{ transitionDelay: `${i * 120}ms` }}>

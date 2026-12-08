@@ -53,7 +53,7 @@ export const doubleDiplome = [
 
 // Page /formation/
 export const formationIntro = [
-  "Le programme de l'enseignement supérieur diplômant et qualifiant à l'ISAGES est conçu conformément aux normes du système Licence-Master-Doctorat (LMD).",
+  "Le programme de l'enseignement supérieur diplômant et qualifiant à l'ISAGES est conçu conformément aux normes du système Licence-Master (LM).",
   "ISAGES est un institut supérieur de référence spécialisé dans la formation en sciences de santé visuelle (optique-lunetterie, optométrie, orthoptie…), en sciences paramédicales (kinésithérapie, auxiliaire en pharmacie, délégation médicale, gestion et administration des structures hospitalières, assistant de direction médical…), en sciences et technologies (imagerie médicale, nutrition humaine et hygiène alimentaire…) et en sciences de l'administration économique et de gestion (comptabilité, contrôle audit, gestion des collectivités locales, suivi et évaluation des projets, gestion des ressources humaines, planification des projets, gestion des projets et programmes).",
 ];
 
@@ -275,7 +275,7 @@ export const paramedical = {
     ['Expertise et conseil', "Apport d'une expertise technique et scientifique dans le domaine."],
   ],
   programme:
-    "Le programme de l'imagerie médicale est axé sur le système LMD et étalé sur 6 semestres de cours, avec 180 crédits à valider. La pédagogie de l'ISAGES est axée sur la compétence et la qualification professionnelle de ses étudiants. Elle s'appuie sur l'expertise de ses enseignants de grades universitaires, sur l'intervention de professionnels expérimentés en prise directe avec les réalités du marché de l'emploi, et sur la qualité de ses équipements pédagogiques. La formation en imagerie médicale donne accès à de grandes ouvertures professionnelles en milieu médical et paramédical dans le monde.",
+    "Le programme de l'imagerie médicale est axé sur le système Licence-Master (LM) et étalé sur 6 semestres de cours, avec 180 crédits à valider. La pédagogie de l'ISAGES est axée sur la compétence et la qualification professionnelle de ses étudiants. Elle s'appuie sur l'expertise de ses enseignants de grades universitaires, sur l'intervention de professionnels expérimentés en prise directe avec les réalités du marché de l'emploi, et sur la qualité de ses équipements pédagogiques. La formation en imagerie médicale donne accès à de grandes ouvertures professionnelles en milieu médical et paramédical dans le monde.",
   atouts: [
     "ISAGES est en partenariat avec les universités publiques du Togo et de l'étranger.",
     'Les professeurs titulaires en imagerie médicale du Togo et de France assurent les cours de spécialité.',

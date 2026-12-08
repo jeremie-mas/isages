@@ -4,7 +4,7 @@ import { licences, masters, nouvellesFilieres } from './formations';
 
 const pages = [
   { title: 'Accueil', type: 'Page', to: '/', text: `${site.slogan} ISAGES ex-ISFODEME Lomé institut santé gestion administration` },
-  { title: 'Toutes les formations', type: 'Page', to: '/formation/', text: 'Formation LMD licence master domaines filières compétences métiers débouchés' },
+  { title: 'Toutes les formations', type: 'Page', to: '/formation/', text: 'Formation LM licence master domaines filières compétences métiers débouchés' },
   { title: 'Licences professionnelles (Bac+3)', type: 'Formation', to: '/formation/licences-professionnelles/', text: 'Licence Bac+3 six semestres spécialités stages' },
   { title: 'Masters professionnels (Bac+5)', type: 'Formation', to: '/formation/masters-professionnels/', text: "Master Bac+5 quatre semestres double diplôme SUP'MANAGEMENT Burkina anesthésie" },
   { title: 'Nouvelle filière paramédicale : imagerie médicale', type: 'Formation', to: '/formation/nouvelle-filiere-paramedicale/', text: 'Imagerie médicale licence génie biomédical radiologie 6 semestres admission débouchés' },

@@ -1289,3 +1289,47 @@ body.hero-light .header--over:not(.is-scrolled):not(.is-open) { background: rgba
 /* Hero d'accueil un peu plus haut (agrandi vers le bas) */
 .header--over + main .f-hero__in { min-height: calc(min(100vh, 836px) + 80px); }
 @media (max-width: 640px) { .header--over + main .f-hero__in { min-height: calc(620px + var(--hdr)); } }
+
+/* Hero, 1re diapositive : blanc nuancé (vert très pâle, plus de transparence sur la photo) */
+.f-hero--light { background-color: #dcebe2; }
+.f-hero::after {
+  background:
+    linear-gradient(0deg, rgba(19, 107, 60, .22) 0%, rgba(19, 107, 60, 0) 34%),
+    radial-gradient(ellipse 60% 70% at 0% 100%, rgba(23, 138, 74, .16), rgba(23, 138, 74, 0) 70%),
+    linear-gradient(90deg, rgba(228, 241, 233, .9) 0%, rgba(228, 241, 233, .66) 32%, rgba(228, 241, 233, .14) 55%, rgba(228, 241, 233, 0) 68%);
+}
+@media (max-width: 900px) {
+  .f-hero::after {
+    background:
+      linear-gradient(0deg, rgba(19, 107, 60, .25) 0%, rgba(19, 107, 60, 0) 40%),
+      linear-gradient(90deg, rgba(228, 241, 233, .88) 0%, rgba(228, 241, 233, .7) 55%, rgba(228, 241, 233, .35) 100%);
+  }
+}
+body.hero-light .header--over:not(.is-scrolled):not(.is-open) { background: rgba(240, 247, 243, .42); }
+
+/* Hero, 1re diapositive : photo en plein fond, atténuée par un voile uniforme
+   + un dégradé depuis la gauche (même principe que le hero de digit-talent.com, en version claire) */
+.f-hero__bg--side { left: 0; -webkit-mask-image: none; mask-image: none; filter: saturate(.8); }
+.f-hero::after {
+  background:
+    linear-gradient(0deg, rgba(19, 107, 60, .18) 0%, rgba(19, 107, 60, 0) 30%),
+    linear-gradient(90deg, rgba(222, 238, 229, .78) 0%, rgba(222, 238, 229, .4) 50%, rgba(222, 238, 229, 0) 100%),
+    linear-gradient(rgba(222, 238, 229, .6), rgba(222, 238, 229, .6));
+}
+@media (max-width: 900px) {
+  .f-hero::after {
+    background:
+      linear-gradient(0deg, rgba(19, 107, 60, .2) 0%, rgba(19, 107, 60, 0) 35%),
+      linear-gradient(rgba(222, 238, 229, .76), rgba(222, 238, 229, .76));
+  }
+}
+/* … la photo reste calée à droite (visage hors du texte), fondue à gauche, toujours sous le voile */
+@media (min-width: 901px) {
+  .f-hero__bg--side { left: 34%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%); mask-image: linear-gradient(90deg, transparent 0%, #000 35%); }
+  .f-hero::after {
+    background:
+      linear-gradient(0deg, rgba(19, 107, 60, .18) 0%, rgba(19, 107, 60, 0) 30%),
+      linear-gradient(90deg, rgba(222, 238, 229, .7) 0%, rgba(222, 238, 229, .3) 55%, rgba(222, 238, 229, 0) 100%),
+      linear-gradient(rgba(222, 238, 229, .5), rgba(222, 238, 229, .5));
+  }
+}

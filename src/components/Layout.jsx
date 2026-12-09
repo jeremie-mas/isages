@@ -209,14 +209,44 @@ function ScrollToTop() {
   return null;
 }
 
+/* Effets liés au défilement : barre de progression en haut de l'écran
+   et léger parallaxe des photos de hero (variable --py lue par le CSS) */
+function ScrollFx() {
+  const bar = useRef(null);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      if (still) return;
+      document.querySelectorAll('.page-hero, .f-hero').forEach((h) => {
+        const r = h.getBoundingClientRect();
+        if (r.bottom > 0) h.style.setProperty('--py', `${Math.round(-r.top * 0.3)}px`);
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf); };
+  }, [pathname]);
+  return <div className="scroll-progress" aria-hidden="true"><span ref={bar} /></div>;
+}
+
 export default function Layout() {
+  const { pathname } = useLocation();
   return (
     <>
       <ScrollToTop />
+      <ScrollFx />
       <a href="#contenu" className="skip">Aller au contenu</a>
       <TopBar />
       <Header />
-      <main id="contenu"><Outlet /></main>
+      {/* Clé = adresse : chaque changement de page rejoue l'animation d'entrée */}
+      <main id="contenu" key={pathname} className="page-in"><Outlet /></main>
       <Footer />
       <FloatingActions />
     </>
